@@ -10,6 +10,7 @@ odoo-data/
 postgres-data/
 filestore/
 sessions/
+docker-compose.yml
 
 # IDE
 .vscode/
