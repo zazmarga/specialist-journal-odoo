@@ -2,6 +2,7 @@
 
 <odoo>
 
+    <!--    Views  -->
     <record id="view_specialist_template_form" model="ir.ui.view">
         <field name="name">specialist.journal.template.form</field>
         <field name="model">specialist.journal.template</field>
@@ -54,5 +55,35 @@
             </tree>
         </field>
     </record>
+
+    <!--    Actions  -->
+    <record id="action_specialist_journal_record" model="ir.actions.act_window">
+        <field name="name">Записи журналу</field>
+        <field name="res_model">specialist.journal.record</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_specialist_journal_template" model="ir.actions.act_window">
+        <field name="name">Шаблони записів</field>
+        <field name="res_model">specialist.journal.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    Menu  -->
+    <menuitem id="menu_specialist_journal_root"
+              name="Журнал спеціаліста"
+              sequence="10"/>
+
+    <menuitem id="menu_specialist_journal_records"
+              name="Усі записи"
+              parent="menu_specialist_journal_root"
+              action="action_specialist_journal_record"
+              sequence="10"/>
+
+    <menuitem id="menu_specialist_journal_templates"
+              name="Налаштування шаблонів"
+              parent="meu_specialist_journal_root"
+              action="action_specialist_journal_template"
+              sequence="20"/>
 
 </odoo>
