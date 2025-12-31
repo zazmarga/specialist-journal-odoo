@@ -31,3 +31,20 @@ class SpecialistJournalRecord(models.Model):
 		'specialist.journal.template',
 		string='Вибрати шаблони'
 	)
+
+	# вставка шаблонів у текст
+	@api.onchange('template_ids')
+	def _onchange_template_ids(self):
+		if self.template_ids:
+			# 1. Починаємо з поточного тексту
+			new_content = self.content or ''
+
+			# 2. Проходимо по всіх обраних шаблонах
+			for template in self.template_ids:
+				# 3. Додаємо текст шаблону, тільки якщо його там ще немає
+				if template.text_block and template.text_block not in new_content:
+					# Додаємо з новим рядком
+					new_content += f"<div>{template.text_block}</div>"
+
+			# 4. Оновлюємо поле на екрані
+			self.content = new_content
