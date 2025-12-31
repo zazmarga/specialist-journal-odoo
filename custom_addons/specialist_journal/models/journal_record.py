@@ -9,10 +9,10 @@ class SpecialistTemplate(models.Model):
 	text_block = fields.Html(string='Текстовий блок', required=True)
 
 
-class SpecialistJournalRecord(models.Model):
+class SpecialistJournalRecordSpecialistJournalRecord(models.Model):
 	_name = 'specialist.journal.record'
 	_description = 'Запис у журналі спеціаліста'
-	_order = 'data desc'
+	_order = 'date desc'
 
 	date = fields.Datetime(string='Дата', required=True, default=fields.Datetime.now)
 	user_id = fields.Many2one(
