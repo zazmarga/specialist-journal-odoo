@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="view_specialist_template_form" model="ir.ui.view">
+        <field name="name">specialist.journal.template.form</field>
+        <field name="model">specialist.journal.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Наприклад: Первинний огляд"/>
+                    </group>
+                    <label for="text_block" string="Зміст шаблону"/>
+                    <field name="text_block" widget="html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_specialist_journal_record_form" model="ir.ui.view">
+        <field name="name">specialist.journal.record.form</field>
+        <field name="model">specialist.journal.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="template_ids" widget="many2many_tags"
+                                   placeholder="Вибрати шаблони.."/>
+                        </group>
+                    </group>
+                    <label for="content" string="Запис спеціаліста"/>
+                    <field name="content" widget="html" placeholder="Почніть писати або виберіть шаблон.."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_specialist_journal_record_tree" model="ir.ui.view">
+        <field name="name">specialist.journal.record.tree</field>
+        <field name="model">specialist.journal.record</field>
+        <field name="arch" type="html">
+            <tree>
+                <fileld name="date"/>
+                <fileld name="partner_id"/>
+                <fileld name="user_id"/>
+                <fileld name="content" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>
