@@ -31,6 +31,7 @@ class SpecialistJournalRecord(models.Model):
 		'specialist.journal.template',
 		string='Вибрати шаблони'
 	)
+	content = fields.Html(string='Текст запису')
 
 	# вставка шаблонів у текст
 	@api.onchange('template_ids')
