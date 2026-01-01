@@ -4,6 +4,7 @@ from odoo import models, fields, api
 class SpecialistTemplate(models.Model):
 	_name = 'specialist.journal.template'
 	_description = 'Шаблон запису спеціаліста'
+	_order = 'name'
 
 	name = fields.Char(string='Назва шаблону', required=True)
 	text_block = fields.Html(string='Текстовий блок', required=True)
