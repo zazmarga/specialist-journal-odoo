@@ -27,25 +27,32 @@ class SpecialistJournalRecordSpecialistJournalRecord(models.Model):
 		required=True,
 		ondelete='cascade'
 	)
-	template_ids = fields.Many2many(
+	template_id = fields.Many2one(
 		'specialist.journal.template',
-		string='Вибрати шаблони'
+		string="Додати шаблон"
 	)
 	content = fields.Html(string='Текст запису')
 
-	# вставка шаблонів у текст
-	@api.onchange('template_ids')
-	def _onchange_template_ids(self):
-		if self.template_ids:
-			# 1. Починаємо з поточного тексту
-			new_content = self.content or ''
+	# вставка шаблону у текст
+	@api.onchange('template_id')
+	def _onchange_template_id(self):
+		# Якщо нічого не вибрано (або ми щойно очистили поле), нічого не робимо
+		if not self.template_id:
+			return
 
-			# 2. Проходимо по всіх обраних шаблонах
-			for template in self.template_ids:
-				# 3. Додаємо текст шаблону, тільки якщо його там ще немає
-				if template.text_block and template.text_block not in new_content:
-					# Додаємо з новим рядком
-					new_content += f"<div>{template.text_block}</div>"
+		# Беремо текст з вибраного шаблону
+		template_text = self.template_id.text_block or ''
 
-			# 4. Оновлюємо поле на екрані
-			self.content = new_content
+		if template_text:
+			# Форматуємо: додаємо відступи
+			formatted_addition = f"<p>{template_text}</p>"
+
+			# Додаємо до існуючого тексту
+			if not self.content:
+				self.content = formatted_addition
+			else:
+				# Склеюємо старий текст з новим
+				self.content = f"{self.content}{formatted_addition}"
+
+		# очищуємо вибір, щоб можна було вибрати знову
+		self.template_id = False
