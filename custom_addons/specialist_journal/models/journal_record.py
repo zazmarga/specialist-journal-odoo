@@ -57,3 +57,14 @@ class SpecialistJournalRecordSpecialistJournalRecord(models.Model):
 
 		# очищуємо вибір, щоб можна було вибрати знову
 		self.template_id = False
+
+
+# Додати до стандартної картки клієнта список його записів у журналі
+class ResPartner(models.Model):
+	_inherit = 'res.partner'
+
+	journal_record_ids = fields.One2many(
+		'specialist.journal.record',
+		'partner_id',
+		string='Записи в журналі'
+	)
