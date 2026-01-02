@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_partner_form_inherit_journal" model="ir.ui.view">
+        <field name="name">res.partner.form.journal.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">1</field> <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Журнал спеціаліста" name="specialist_journal_tab">
+                    <field name="journal_record_ids"
+                           readonly="1"
+                           options="{'no_create': True, 'no_delete': True, 'no_open': True}">
+                        <list editable="bottom">
+                            <field name="date"/>
+                            <field name="user_id" string="Спеціаліст"/>
+                            <field name="content" widget="html"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

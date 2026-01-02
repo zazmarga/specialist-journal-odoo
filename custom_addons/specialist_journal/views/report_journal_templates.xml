@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="action_report_journal_filtered" model="ir.actions.report">
+        <field name="name">Звіт Журналу</field>
+        <field name="model">specialist.journal.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">specialist_journal.report_specialist_journal_template</field>
+        <field name="report_file">specialist_journal.report_specialist_journal_template</field>
+        <field name="print_report_name">'Звіт - %s' % (object.partner_id.name)</field>
+    </record>
+
+    <template id="report_specialist_journal_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Журнал спеціаліста</h2>
+
+                    <div class="row mt32 mb32">
+                        <div class="col-6">
+                            <strong>Клієнт:</strong>
+                            <p>
+                                <t t-if="docs">
+                                    <span t-field="docs[0].partner_id.name"/>
+                                </t>
+                            </p>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-bordered" style="border: 1px solid black; border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%; padding: 8px; font-weight: bold; text-align: left; border-right: 1px dotted #888888;">Дата</th>
+                                <th style="width: 20%; padding: 8px; font-weight: bold; text-align: left; border-right: 1px dotted #888888;">Спеціаліст</th>
+                                <th style="width: 60%; padding: 8px; font-weight: bold; text-align: left;">Текст запису</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="line">
+                                <tr style="border-bottom: 1px dotted #888888;">
+                                    <td style="padding: 8px; vertical-align: top; border-right: 1px dotted #888888;">
+                                        <span t-field="line.date" t-options='{"widget": "datetime"}'/>
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; border-right: 1px dotted #888888;">
+                                        <span t-field="line.user_id.name"/>
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top;">
+                                        <t t-out="line.content"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <t t-if="not docs">
+                        <p class="text-center">Записи відсутні.</p>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
