@@ -1,4 +1,4 @@
-    <?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <odoo>
     <!--  View  -->
@@ -8,7 +8,9 @@
         <field name="arch" type="xml">
             <form string="Параметри звіту">
                 <group>
-                    <field name="partner_id" options="{'no_create': True}"/>
+                    <field name="partner_id"
+                           options="{'no_create': True, 'no_open': True}"
+                           placeholder="Оберіть клієнта..."/>
                     <group>
                         <field name="date_from"/>
                     </group>

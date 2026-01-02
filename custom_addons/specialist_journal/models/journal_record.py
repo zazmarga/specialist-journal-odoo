@@ -10,7 +10,7 @@ class SpecialistTemplate(models.Model):
 	text_block = fields.Html(string='Текстовий блок', required=True)
 
 
-class SpecialistJournalRecordSpecialistJournalRecord(models.Model):
+class SpecialistJournalRecord(models.Model):
 	_name = 'specialist.journal.record'
 	_description = 'Запис у журналі спеціаліста'
 	_order = 'date desc'
