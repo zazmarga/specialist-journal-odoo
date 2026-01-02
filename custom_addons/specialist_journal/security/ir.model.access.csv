@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_record_user,record.user,model_specialist_journal_record,specialist_journal.group_specialist_user,1,1,1,1
 access_template_user,template.user,model_specialist_journal_template,specialist_journal.group_specialist_user,1,0,0,0
 access_template_admin,template.admin,model_specialist_journal_template,specialist_journal.group_specialist_admin,1,1,1,1
+access_journal_report_wizard_user,journal.report.wizard.user,model_specialist_journal_report_wizard,specialist_journal.group_specialist_user,1,1,1,1
+access_journal_report_wizard_admin,journal.report.wizard.admin,model_specialist_journal_report_wizard,specialist_journal.group_specialist_admin,1,1,1,1
